@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Postmarked · 2D visitor journey</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;family=IBM+Plex+Sans+Arabic:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:Inter,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid #B23A2E;outline-offset:2px}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45}
+.lbl{position:absolute;font:500 10px Inter,sans-serif;color:#5B5348}
+</style>
+
+<style>html,body{background:#E6DDCB;overflow:hidden;height:100%}#root{position:absolute;top:0;transform-origin:0 0}</style>
+</head><body>
+<template id="tpl">
+<div style="width: 1440px; height: 900px; box-sizing: border-box; padding: 28px 32px; background: #F4EEE2; font-family: Inter, sans-serif; color: #1D1B18; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #B23A2E">Interactive test · walk the route, stamp the card, check the reach</div>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: #1F4D3A">Postmarked visitor journey <span style="font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 24px" lang="ar">مختوم</span></h1>
+    </div>
+    <button onClick="{{ restart }}" style="background: #FFFDF8; border: 1px solid #B8AB96; border-radius: 6px; padding: 9px 14px; font-size: 13px">Start a new visit</button>
+  </div>
+
+  <div style="display: flex; gap: 28px; flex-grow: 1; min-height: 0">
+    <!-- LEFT: plan -->
+    <div style="width: 744px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px">
+      <div style="position: relative; width: 744px; height: 518px; background: #EFE8DA; border-radius: 8px">
+          <div style="position: absolute; left: 24px; top: 24px; width: 696px; height: 464px; border: 5px solid #1D1B18; box-sizing: border-box; background: #FBF8F1"></div>
+          <div style="position: absolute; left: 76px; top: 483px; width: 87px; height: 9px; background: #FBF8F1"></div>
+          <div style="position: absolute; left: 106px; top: 494px; font: 600 11px Inter, sans-serif; color: #1D1B18">IN</div>
+          <div style="position: absolute; left: 349px; top: 483px; width: 87px; height: 9px; background: #FBF8F1"></div>
+          <div style="position: absolute; left: 378px; top: 494px; font: 600 11px Inter, sans-serif; color: #1D1B18">OUT</div>
+          <svg aria-hidden="true" width="744" height="518" style="position: absolute; left: 0; top: 0"><polyline points="204,466 82,444 82,154 163,154 372,154 581,154 674,154 674,366 598,366 459,366 320,366 323,407" fill="none" stroke="#B23A2E" stroke-width="2.5" stroke-dasharray="7 6" stroke-linejoin="round" opacity="0.7"></polyline></svg>
+          <div style="position: absolute; left: 250px; top: 239px; width: 400px; height: 6px; background: #5B5348"></div>
+          <div style="position: absolute; left: 246px; top: 244px; width: 3px; height: 148px; background: #9FC4B3"></div>
+          <div style="position: absolute; left: 134px; top: 392px; width: 151px; height: 9px; background: #8A7B68"></div>
+          <div style="position: absolute; left: 285px; top: 392px; width: 7px; height: 96px; background: #8A7B68"></div>
+          <div style="position: absolute; left: 24px; top: 256px; width: 7px; height: 215px; background: #C9B99B"></div>
+          <div style="position: absolute; left: 459px; top: 472px; width: 90px; height: 16px; background: #6B4A33"></div>
+          <div style="position: absolute; left: 117px; top: 33px; width: 93px; height: 6px; background: #18241E"></div>
+          <div style="position: absolute; left: 111px; top: 47px; width: 64px; height: 38px; background: #8A5A3C"></div>
+          <div style="position: absolute; left: 175px; top: 47px; width: 41px; height: 38px; background: #B08060"></div>
+          <sc-if value="{{ wheel }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 173px; top: 85px; width: 44px; height: 71px; border: 1.5px dashed #2F6FA8; background: rgba(47,111,168,0.08); box-sizing: border-box"></div></sc-if>
+          <button onClick="{{ g0 }}" aria-label="Go to counter 1" style="position: absolute; left: 111px; top: 47px; width: 104px; height: 38px; background: transparent; border: none; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 24px; height: 24px; border-radius: 50%; background: {{ cb0 }}; color: #fff; font: 600 12px/24px Inter, sans-serif">1</span></button>
+          <div style="position: absolute; left: 326px; top: 33px; width: 93px; height: 6px; background: #18241E"></div>
+          <div style="position: absolute; left: 320px; top: 47px; width: 64px; height: 38px; background: #8A5A3C"></div>
+          <div style="position: absolute; left: 384px; top: 47px; width: 41px; height: 38px; background: #B08060"></div>
+          <sc-if value="{{ wheel }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 382px; top: 85px; width: 44px; height: 71px; border: 1.5px dashed #2F6FA8; background: rgba(47,111,168,0.08); box-sizing: border-box"></div></sc-if>
+          <button onClick="{{ g1 }}" aria-label="Go to counter 2" style="position: absolute; left: 320px; top: 47px; width: 104px; height: 38px; background: transparent; border: none; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 24px; height: 24px; border-radius: 50%; background: {{ cb1 }}; color: #fff; font: 600 12px/24px Inter, sans-serif">2</span></button>
+          <div style="position: absolute; left: 534px; top: 33px; width: 93px; height: 6px; background: #18241E"></div>
+          <div style="position: absolute; left: 529px; top: 47px; width: 64px; height: 38px; background: #8A5A3C"></div>
+          <div style="position: absolute; left: 592px; top: 47px; width: 41px; height: 38px; background: #B08060"></div>
+          <sc-if value="{{ wheel }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 591px; top: 85px; width: 44px; height: 71px; border: 1.5px dashed #2F6FA8; background: rgba(47,111,168,0.08); box-sizing: border-box"></div></sc-if>
+          <button onClick="{{ g2 }}" aria-label="Go to counter 3" style="position: absolute; left: 529px; top: 47px; width: 104px; height: 38px; background: transparent; border: none; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 24px; height: 24px; border-radius: 50%; background: {{ cb2 }}; color: #fff; font: 600 12px/24px Inter, sans-serif">3</span></button>
+          <div style="position: absolute; left: 552px; top: 245px; width: 93px; height: 6px; background: #18241E"></div>
+          <div style="position: absolute; left: 546px; top: 256px; width: 64px; height: 38px; background: #8A5A3C"></div>
+          <div style="position: absolute; left: 610px; top: 256px; width: 41px; height: 38px; background: #B08060"></div>
+          <sc-if value="{{ wheel }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 608px; top: 294px; width: 44px; height: 71px; border: 1.5px dashed #2F6FA8; background: rgba(47,111,168,0.08); box-sizing: border-box"></div></sc-if>
+          <button onClick="{{ g3 }}" aria-label="Go to counter 4" style="position: absolute; left: 546px; top: 256px; width: 104px; height: 38px; background: transparent; border: none; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 24px; height: 24px; border-radius: 50%; background: {{ cb3 }}; color: #fff; font: 600 12px/24px Inter, sans-serif">4</span></button>
+          <div style="position: absolute; left: 413px; top: 245px; width: 93px; height: 6px; background: #18241E"></div>
+          <div style="position: absolute; left: 407px; top: 256px; width: 64px; height: 38px; background: #8A5A3C"></div>
+          <div style="position: absolute; left: 471px; top: 256px; width: 41px; height: 38px; background: #B08060"></div>
+          <sc-if value="{{ wheel }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 469px; top: 294px; width: 44px; height: 71px; border: 1.5px dashed #2F6FA8; background: rgba(47,111,168,0.08); box-sizing: border-box"></div></sc-if>
+          <button onClick="{{ g4 }}" aria-label="Go to counter 5" style="position: absolute; left: 407px; top: 256px; width: 104px; height: 38px; background: transparent; border: none; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 24px; height: 24px; border-radius: 50%; background: {{ cb4 }}; color: #fff; font: 600 12px/24px Inter, sans-serif">5</span></button>
+          <div style="position: absolute; left: 273px; top: 245px; width: 93px; height: 6px; background: #18241E"></div>
+          <div style="position: absolute; left: 268px; top: 256px; width: 64px; height: 38px; background: #8A5A3C"></div>
+          <div style="position: absolute; left: 331px; top: 256px; width: 41px; height: 38px; background: #B08060"></div>
+          <sc-if value="{{ wheel }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 330px; top: 294px; width: 44px; height: 71px; border: 1.5px dashed #2F6FA8; background: rgba(47,111,168,0.08); box-sizing: border-box"></div></sc-if>
+          <button onClick="{{ g5 }}" aria-label="Go to counter 6" style="position: absolute; left: 268px; top: 256px; width: 104px; height: 38px; background: transparent; border: none; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 24px; height: 24px; border-radius: 50%; background: {{ cb5 }}; color: #fff; font: 600 12px/24px Inter, sans-serif">6</span></button>
+          <div style="position: absolute; left: 308px; top: 442px; width: 29px; height: 29px; background: #1F4D3A; border-radius: 3px"></div>
+          <div style="position: absolute; left: 344px; top: 447px; font: 600 10px Inter, sans-serif; color: #1F4D3A">Post box</div>
+          <div style="position: absolute; left: 140px; top: 404px; font: 600 9px Inter, sans-serif; color: #5B5348">Photo partition</div>
+          <div style="{{ markerStyle }}" aria-hidden="true">
+            <sc-if value="{{ wheel }}" hint-placeholder-val="{{ false }}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="4" r="2"></circle><path d="M11 7v6h6l2 6"></path><circle cx="10" cy="16" r="5"></circle></svg>
+            </sc-if>
+            <sc-if value="{{ notWheel }}" hint-placeholder-val="{{ true }}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="5" r="2.5"></circle><path d="M12 9v6M8 21l4-6 4 6M7 12h10"></path></svg>
+            </sc-if>
+          </div>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+        <button onClick="{{ prev }}" style="background: #FFFDF8; border: 1px solid #B8AB96; border-radius: 6px; padding: 10px 14px; font-size: 14px">← Back</button>
+        <button onClick="{{ next }}" style="background: #1F4D3A; color: #fff; border: none; border-radius: 6px; padding: 10px 16px; font-size: 14px; font-weight: 600">Next stop →</button>
+        <button onClick="{{ toggleWheel }}" aria-pressed="{{ wheel }}" style="{{ wheelBtn }}">Wheelchair mode</button>
+        <span style="font-size: 12px; color: #5B5348; margin-left: 6px">{{ whereText }}</span>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center">
+        <span style="font-size: 12px; font-weight: 600; color: #5B5348">Your postcard</span>
+        <sc-for list="{{ marks }}" as="m" hint-placeholder-count="6">
+          <div style="{{ m.style }}">{{ m.label }}</div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; gap: 6px" role="tablist" aria-label="Panel">
+        <button role="tab" aria-selected="{{ isTabStop }}" onClick="{{ tabStop }}" style="{{ tabStopStyle }}">At this stop</button>
+        <button role="tab" aria-selected="{{ isTabReach }}" onClick="{{ tabReach }}" style="{{ tabReachStyle }}">Reach test</button>
+      </div>
+
+      <div style="background: #FFFDF8; border: 1px solid #D9CFBE; border-radius: 8px; padding: 20px; height: 392px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+        <sc-if value="{{ isTabStop }}" hint-placeholder-val="{{ true }}">
+          <sc-if value="{{ atEntrance }}" hint-placeholder-val="{{ true }}">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B23A2E">Entrance · photo partition</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #1F4D3A">Take a blank postcard</span>
+            <span style="font-size: 14px; line-height: 1.55">No app and no sign-up. The partition in front shows where the idea began: the first Saudi Post building, with archive photographs. The card holds an NFC tag with a card number only.</span>
+            <button onClick="{{ next }}" style="align-self: flex-start; background: #1F4D3A; color: #fff; border: none; border-radius: 6px; padding: 12px 18px; font-size: 15px; font-weight: 600; margin-top: 6px">Walk to counter 1 →</button>
+          </sc-if>
+          <sc-if value="{{ atCounter }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B23A2E">Counter {{ cur.n }} of 6</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #1F4D3A">{{ cur.title }}</span>
+            <div style="display: flex; gap: 16px; align-items: center">
+              <div style="width: 96px; height: 116px; flex-shrink: 0; background: #E9DFC9; border: 5px dashed #FFFDF8; outline: 2px solid #C9B99B; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px; box-sizing: border-box; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 13px; font-weight: 700; color: #1F4D3A" lang="ar">{{ cur.ar }}</div>
+              <span style="font-size: 15px; line-height: 1.55">{{ cur.line }}</span>
+            </div>
+            <sc-if value="{{ curOpen }}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{ press }}" style="align-self: flex-start; background: #1F4D3A; color: #fff; border: none; border-radius: 6px; padding: 12px 18px; font-size: 15px; font-weight: 600">Press the stamp</button>
+              <span style="font-size: 12px; color: #5B5348">The story and its sound start only when you press.</span>
+            </sc-if>
+            <sc-if value="{{ curDone }}" hint-placeholder-val="{{ false }}">
+              <div style="align-self: flex-start; border: 2px solid #B23A2E; color: #B23A2E; border-radius: 6px; padding: 10px 14px; font-size: 14px; font-weight: 600">Postmarked · 90-second story playing on the screen</div>
+            </sc-if>
+          </sc-if>
+          <sc-if value="{{ atPost }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B23A2E">Exit · post box</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #1F4D3A">Post your card</span>
+            <sc-if value="{{ notPosted }}" hint-placeholder-val="{{ true }}">
+              <span style="font-size: 14px; line-height: 1.55">The slot reads the card's tag as it falls and sends an album of the stamped objects, each linked to its catalogue record, to the visitor's phone.</span>
+              <button onClick="{{ postIt }}" style="align-self: flex-start; background: #B23A2E; color: #fff; border: none; border-radius: 6px; padding: 12px 18px; font-size: 15px; font-weight: 600">Drop the card in the box</button>
+            </sc-if>
+            <sc-if value="{{ posted }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 14px; background: #E6EEE9; border-radius: 6px; font-size: 14px; line-height: 1.55; color: #1F4D3A"><b>Album sent.</b> {{ albumText }}</div>
+            </sc-if>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{ isTabReach }}" hint-placeholder-val="{{ false }}">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; color: #1F4D3A">Can the hand reach the stamp from a wheelchair?</span>
+          <div style="display: flex; gap: 14px">
+            <div style="position: relative; width: 300px; height: 280px; flex-shrink: 0; background: #FBF8F1; border-radius: 6px; overflow: hidden" role="img" aria-label="Side view of a wheelchair user at the seated section of a counter, reaching the hand-stamp">
+              <div style="position: absolute; left: 0; top: 262px; width: 300px; height: 2px; background: #1D1B18"></div>
+              <div style="position: absolute; left: 0; top: 46px; width: 300px; border-top: 1px dashed #2F6FA8"></div>
+              <div class="lbl" style="left: 4px; top: 32px; color: #2F6FA8">max reach 1120</div>
+              <div style="position: absolute; left: 160px; top: 110px; width: 130px; height: 6px; background: #5E3B26"></div>
+              <div style="position: absolute; left: 280px; top: 116px; width: 10px; height: 146px; background: #8A5A3C"></div>
+              <div style="position: absolute; left: 160px; top: 122px; width: 97px; height: 140px; border: 1px dashed #A87552; box-sizing: border-box"></div>
+              <div class="lbl" style="left: 190px; top: 238px">knee 700</div>
+              <div class="lbl" style="left: 218px; top: 96px">760</div>
+              <div style="position: absolute; left: 164px; top: 106px; width: 30px; height: 4px; background: #FFFDF8; border: 1px solid #B8AB96"></div>
+              <div style="position: absolute; left: 200px; top: 96px; width: 20px; height: 14px; background: #2D2A26"></div>
+              <div style="position: absolute; left: 207px; top: 66px; width: 6px; height: 30px; background: #2D2A26"></div>
+              <div style="position: absolute; left: 201px; top: 56px; width: 18px; height: 12px; border-radius: 6px; background: #1F4D3A"></div>
+              <div style="position: absolute; left: 30px; top: 150px; width: 104px; height: 104px; border-radius: 50%; border: 4px solid #5B5348; box-sizing: border-box"></div>
+              <div style="position: absolute; left: 40px; top: 160px; width: 92px; height: 8px; background: #5B5348"></div>
+              <div style="position: absolute; left: 38px; top: 84px; width: 8px; height: 80px; background: #5B5348"></div>
+              <div style="position: absolute; left: 52px; top: 82px; width: 26px; height: 80px; border-radius: 10px; background: #3A6B57"></div>
+              <div style="position: absolute; left: 53px; top: 52px; width: 26px; height: 26px; border-radius: 50%; background: #3A6B57"></div>
+              <div style="position: absolute; left: 66px; top: 148px; width: 120px; height: 14px; border-radius: 7px; background: #3A6B57"></div>
+              <div style="position: absolute; left: 174px; top: 152px; width: 12px; height: 92px; border-radius: 6px; background: #3A6B57"></div>
+              <div style="position: absolute; left: 72px; top: 92px; width: 140px; height: 9px; border-radius: 5px; background: #3A6B57; transform-origin: left center; transform: rotate(-12deg)"></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 9px">
+              <div class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span><b>Surface 760 mm</b>, inside the 710–865 mm range</span></div>
+              <div class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span><b>Knee space 700 mm high</b>, above the 685 mm minimum</span></div>
+              <div class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span><b>Stamp handle at 990 mm</b>, 250 mm from the edge, under the 1120 mm reach limit</span></div>
+              <div class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span><b>Card tray at the front edge</b>, no stretch needed</span></div>
+              <div class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span><b>Clear floor 760 × 1220 mm</b> in front of every seated section (blue on the plan)</span></div>
+              <span style="font-size: 11px; color: #5B5348">Limits: Smithsonian Guidelines for Accessible Exhibition Design</span>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- engagement -->
+      <div style="background: #FFFDF8; border: 1px solid #D9CFBE; border-radius: 8px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; color: #1F4D3A">Engagement</span>
+          <span style="font-size: 12px; color: #5B5348">No names, faces or cameras</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+          <div style="background: #F4EEE2; border-radius: 6px; padding: 10px 12px"><div style="font-size: 11px; color: #5B5348">This visit · postmarks</div><div style="font: 700 22px 'Space Grotesk', sans-serif; color: #1F4D3A">{{ countText }}</div></div>
+          <div style="background: #F4EEE2; border-radius: 6px; padding: 10px 12px"><div style="font-size: 11px; color: #5B5348">This visit · post box</div><div style="font: 700 22px 'Space Grotesk', sans-serif; color: #1F4D3A">{{ postText }}</div></div>
+          <div style="background: #F4EEE2; border-radius: 6px; padding: 10px 12px"><div style="font-size: 11px; color: #5B5348">Sample day · album opened</div><div style="font: 700 22px 'Space Grotesk', sans-serif; color: #1F4D3A">62%</div></div>
+        </div>
+        <div style="font-size: 11px; font-weight: 600; color: #5B5348">Sample day · share of cards stamped at each counter</div>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; align-items: end; height: 70px">
+          <sc-for list="{{ bars }}" as="b" hint-placeholder-count="6">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 3px"><span style="font-size: 10px; color: #3A352E">{{ b.v }}%</span><div style="{{ b.style }}"></div><span style="font-size: 10px; color: #5B5348">C{{ b.n }}</span></div>
+          </sc-for>
+        </div>
+        <span style="font-size: 11px; color: #8E2B21">Sample figures for illustration only, not real visitor data.</span>
+      </div>
+    </div>
+  </div>
+</div>
+</template>
+<div id="root"></div>
+
+<script>
+class DCLogic{constructor(p){this.props=p||{};}setState(o){Object.assign(this.state,o);window.__render();}}
+</script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pos: 0, stop: 0, stamped: [false, false, false, false, false, false], posted: false, wheel: false, tab: 'stop', moving: false }; this.t = null; }
+  componentWillUnmount() { clearTimeout(this.t); }
+  go(target) {
+    if (this.state.moving) return;
+    const STOPS = [0, 3, 4, 5, 8, 9, 10, 11];
+    const goal = STOPS[target];
+    const step = () => {
+      const p = this.state.pos;
+      if (p === goal) { this.setState({ moving: false, stop: target, tab: 'stop' }); return; }
+      this.setState({ pos: p + (goal > p ? 1 : -1), moving: true });
+      this.t = setTimeout(step, 380);
+    };
+    step();
+  }
+  renderVals() {
+    const S = 0.058, OX = 24, OY = 24;
+    const R = [[3100, 7620], [1000, 7250], [1000, 2250], [2400, 2250], [6000, 2250], [9600, 2250], [11200, 2250], [11200, 5900], [9900, 5900], [7500, 5900], [5100, 5900], [5150, 6600]];
+    const C = [
+      { n: 1, title: 'Jeddah, 1865', ar: 'بريد جدة', line: 'Arabia\'s first post office, run by Egypt mainly for pilgrims, using Egyptian stamps.' },
+      { n: 2, title: 'Hejaz, 1916', ar: 'بريد الحجاز', line: 'Three values, ¼, ½ and 1 piastre: the first stamps of an independent Hejaz.' },
+      { n: 3, title: 'Hijaz and Najd, 1926', ar: 'بريد الحجاز ونجد', line: 'Six values carrying the words "Post of the Hijaz and Najd".' },
+      { n: 4, title: 'Kingdom of Saudi Arabia, 1934', ar: 'المملكة العربية السعودية', line: 'The Kingdom\'s name appears on a stamp for the first time.' },
+      { n: 5, title: 'Stamps of Hajj', ar: 'طوابع الحج', line: 'Nearly 49 special stamps tell one journey, from its pillars to the holy sites.' },
+      { n: 6, title: 'The AR stamp, 2020', ar: 'طابع الواقع المعزز', line: 'A stamp that comes alive through a phone, issued for the Kingdom\'s G20 presidency.' }
+    ];
+    const s = this.state, st = s.stamped, n = st.filter(Boolean).length;
+    const pt = R[s.pos];
+    const pill = (on) => 'border-radius: 99px; padding: 9px 14px; font-size: 13px; font-weight: 600; border: 1px solid ' + (on ? '#2F6FA8; background: #2F6FA8; color: #fff' : '#B8AB96; background: #FFFDF8; color: #1D1B18');
+    const tab = (on) => 'border-radius: 6px; padding: 9px 14px; font-size: 13px; font-weight: 600; border: 1px solid ' + (on ? '#1F4D3A; background: #1F4D3A; color: #fff' : '#B8AB96; background: #FFFDF8; color: #1D1B18');
+    const ci = s.stop >= 1 && s.stop <= 6 ? s.stop - 1 : 0;
+    const names = ['Entrance', 'Counter 1', 'Counter 2', 'Counter 3', 'Counter 4', 'Counter 5', 'Counter 6', 'Post box'];
+    const sample = [94, 90, 86, 81, 73, 66];
+    const out = {
+      markerStyle: 'position: absolute; left: ' + (OX + pt[0] * S - 15) + 'px; top: ' + (OY + pt[1] * S - 15) + 'px; width: 30px; height: 30px; border-radius: 50%; background: ' + (s.wheel ? '#2F6FA8' : '#B23A2E') + '; box-shadow: 0 0 0 4px rgba(255,253,248,0.9); display: flex; align-items: center; justify-content: center; transition: left 0.36s linear, top 0.36s linear; z-index: 5',
+      wheel: s.wheel, notWheel: !s.wheel, wheelBtn: pill(s.wheel),
+      toggleWheel: () => this.setState({ wheel: !s.wheel }),
+      next: () => this.go(Math.min(s.stop + 1, 7)), prev: () => this.go(Math.max(s.stop - 1, 0)),
+      whereText: s.moving ? 'Walking…' : 'You are at: ' + names[s.stop],
+      isTabStop: s.tab === 'stop', isTabReach: s.tab === 'reach',
+      tabStop: () => this.setState({ tab: 'stop' }), tabReach: () => this.setState({ tab: 'reach' }),
+      tabStopStyle: tab(s.tab === 'stop'), tabReachStyle: tab(s.tab === 'reach'),
+      atEntrance: s.stop === 0, atCounter: s.stop >= 1 && s.stop <= 6, atPost: s.stop === 7,
+      cur: C[ci], curOpen: !st[ci], curDone: st[ci],
+      press: () => { const a = st.slice(); a[ci] = true; this.setState({ stamped: a }); },
+      posted: s.posted, notPosted: !s.posted,
+      postIt: () => this.setState({ posted: true }),
+      albumText: n === 0 ? 'No postmarks yet: the album holds a map of the six counters to visit next time.' : 'The album on the visitor\'s phone holds ' + n + ' of 6 objects, each linked to its full catalogue record.',
+      countText: n + ' / 6', postText: s.posted ? 'Posted' : 'Not yet',
+      marks: C.map((x, i) => ({ label: st[i] ? '✓' : String(x.n), style: 'width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 600 12px Inter, sans-serif; box-sizing: border-box; ' + (st[i] ? 'border: 3px solid #B23A2E; color: #B23A2E; transform: rotate(-10deg)' : 'border: 2px dashed #B8AB96; color: #7A6F60') })),
+      bars: sample.map((v, i) => ({ n: i + 1, v: v, style: 'width: 100%; height: ' + Math.round(v * 0.42) + 'px; background: ' + (i === ci && s.stop >= 1 && s.stop <= 6 ? '#B23A2E' : '#1F4D3A') + '; border-radius: 3px 3px 0 0' })),
+      restart: () => { clearTimeout(this.t); this.setState({ pos: 0, stop: 0, stamped: [false, false, false, false, false, false], posted: false, moving: false, tab: 'stop' }); }
+    };
+    C.forEach((x, i) => {
+      out['g' + i] = () => this.go(i + 1);
+      out['cb' + i] = st[i] ? '#B23A2E' : (s.stop === i + 1 ? '#2F6FA8' : '#1D1B18');
+    });
+    return out;
+  }
+}
+
+</script>
+<script>
+(function(){
+const comp=new Component({});
+const T=document.getElementById('tpl');
+const ev=(e,c)=>Function('c','with(c){return ('+e+')}')(c);
+const strip=v=>v.replace(/^\s*{{\s*|\s*}}\s*$/g,'');
+const interp=(str,c)=>str.replace(/{{\s*([\s\S]*?)\s*}}/g,(_,e)=>{const v=ev(e,c);return v==null?'':v;});
+function proc(node,c){
+  for(const ch of [...node.childNodes]){
+    if(ch.nodeType===3){if(ch.nodeValue.includes('{{'))ch.nodeValue=interp(ch.nodeValue,c);continue;}
+    if(ch.nodeType!==1)continue;
+    const tag=ch.tagName.toLowerCase();
+    if(tag==='sc-if'){
+      if(ev(strip(ch.getAttribute('value')),c)){const t=document.createElement('div');while(ch.firstChild)t.appendChild(ch.firstChild);proc(t,c);ch.replaceWith(...t.childNodes);}else ch.remove();
+      continue;}
+    if(tag==='sc-for'){
+      const list=ev(strip(ch.getAttribute('list')),c)||[],as=ch.getAttribute('as')||'item',out=[];
+      list.forEach((it,i)=>{const t=document.createElement('div');for(const k of ch.childNodes)t.appendChild(k.cloneNode(true));proc(t,Object.assign(Object.create(c),{[as]:it,index:i}));out.push(...t.childNodes);});
+      ch.replaceWith(...out);continue;}
+    for(const a of [...ch.attributes]){
+      if(!a.value.includes('{{'))continue;
+      if(a.name==='onclick'){const fn=ev(strip(a.value),c);ch.removeAttribute('onclick');if(fn)ch.addEventListener('click',fn);}
+      else ch.setAttribute(a.name,interp(a.value,c));
+    }
+    proc(ch,c);
+  }
+}
+const root=document.getElementById('root');
+let prev=null;
+window.__render=function(){
+  const c=comp.renderVals();
+  const t=document.createElement('div');t.appendChild(T.content.cloneNode(true));proc(t,c);
+  // keep the marker gliding: start it at its previous spot
+  root.replaceChildren(...t.childNodes);
+  fit();
+};
+function fit(){const k=Math.min(innerWidth/1440,innerHeight/900,1.5);root.style.transform='scale('+k+')';root.style.left=Math.max(0,(innerWidth-1440*k)/2)+'px';}
+addEventListener('resize',fit);
+window.__render();
+})();
+</script>
+
+</body></html>

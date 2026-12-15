@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Postmarked · مختوم | Hadeel ALkhalifah</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#F4EEE2;color:#1D1B18;font-family:Inter,sans-serif;display:flex;flex-direction:column}
+.air{height:10px;background:repeating-linear-gradient(-45deg,#B23A2E 0 14px,#FBF8F1 14px 22px,#2F5E9E 22px 36px,#FBF8F1 36px 44px)}
+header{background:#1F4D3A;color:#FBF8F1;padding:56px 24px 48px;text-align:center;position:relative;overflow:hidden}
+.k{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#E7C9A0}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,7vw,68px);margin:14px 0 6px;line-height:1}
+h1 span{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:.7em;color:#E7A79F;margin-left:10px}
+.sub{font-size:18px;font-style:italic;opacity:.9}
+.pm{position:absolute;width:120px;height:120px;border:3px solid rgba(251,248,241,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px 'Space Grotesk',sans-serif;color:rgba(251,248,241,.35);transform:rotate(-14deg)}
+main{flex:1;max-width:980px;width:100%;margin:0 auto;padding:44px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+a.card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;background:#FFFDF8;border:1px solid #D8CDB8;border-radius:10px;padding:28px;transition:transform .15s,box-shadow .15s}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(31,77,58,.15);outline:none}
+.tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#B23A2E}
+.card h2{font-family:'Space Grotesk',sans-serif;font-size:26px;margin:0;color:#1F4D3A}
+.card p{margin:0;line-height:1.55;color:#3A352E}
+.btn{margin-top:auto;align-self:flex-start;background:#B23A2E;color:#fff;font-weight:600;padding:12px 20px;border-radius:6px}
+.card.alt .btn{background:#1F4D3A}
+footer{text-align:center;font-size:13px;color:#5B5348;padding:22px 16px 26px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="air"></div>
+<header>
+  <div class="pm" style="left:6%;top:30px">JEDDAH 1865</div>
+  <div class="pm" style="right:7%;bottom:24px;transform:rotate(12deg)">RIYADH 2020</div>
+  <div class="k">An interactive gallery concept from the Saudi Post archive</div>
+  <h1>Postmarked<span lang="ar">مختوم</span></h1>
+  <div class="sub">Held, Not Searched: Putting the Postal Archive in the Visitor's Hand</div>
+</header>
+<main>
+  <a class="card" href="3d.html">
+    <span class="tag">Appendix A</span>
+    <h2>3D walkthrough</h2>
+    <p>Walk through the gallery: the entrance partition, six counters from Jeddah 1865 to the AR stamp of 2020, headphones with narration, and the post box beside the exit.</p>
+    <span class="btn">Open the 3D walkthrough ▶</span>
+  </a>
+  <a class="card alt" href="journey.html">
+    <span class="tag">Appendix B</span>
+    <h2>2D visitor journey</h2>
+    <p>Follow the route on the floor plan counter by counter, stamp the card, post it, and run the wheelchair reach test.</p>
+    <span class="btn">Open the 2D journey ▶</span>
+  </a>
+</main>
+<footer>Hadeel ALkhalifah · Virtual Museums and Digital Technologies (HME 7300) · Instructor: Orf Quarenghi<br>Assignment 2: Digitization of Archives &amp; Presentation Methodologies</footer>
+<div class="air"></div>
+</body>
+</html>
